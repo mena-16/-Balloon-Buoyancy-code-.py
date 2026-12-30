@@ -1,0 +1,121 @@
+# BALLOON GRAVITY AND BUOYANCY CALCULATOR
+# Grade 11 Python Project
+#
+# This program estimates whether a helium balloon rises or falls.
+# It compares the upward buoyant force with the downward weight.
+#
+# Simplified model:
+# Buoyant force = air density * balloon volume * gravity
+# Total weight = (helium mass + balloon mass) * gravity
+# Net force = buoyant force - total weight
+
+GRAVITY = 9.81             # m/s^2
+AIR_DENSITY = 1.225        # kg/m^3
+HELIUM_DENSITY = 0.1786    # kg/m^3
+
+
+def calculate_buoyant_force(volume):
+    """Calculate the upward force caused by displaced air."""
+    return AIR_DENSITY * volume * GRAVITY
+
+
+def calculate_total_weight(volume, balloon_mass):
+    """Calculate the weight of the balloon and helium together."""
+    helium_mass = HELIUM_DENSITY * volume
+    total_mass = helium_mass + balloon_mass
+    return total_mass * GRAVITY
+
+
+def calculate_net_force(volume, balloon_mass):
+    """Positive means upward; negative means downward."""
+    upward_force = calculate_buoyant_force(volume)
+    downward_force = calculate_total_weight(volume, balloon_mass)
+    return upward_force - downward_force
+
+
+def show_results(volume, balloon_mass):
+    upward = calculate_buoyant_force(volume)
+    downward = calculate_total_weight(volume, balloon_mass)
+    net = upward - downward
+
+    print("\n" + "=" * 48)
+    print("              CALCULATION RESULTS")
+    print("=" * 48)
+    print(f"Balloon volume:       {volume:.4f} m^3")
+    print(f"Balloon mass:         {balloon_mass:.4f} kg")
+    print(f"Upward buoyant force: {upward:.4f} N")
+    print(f"Downward weight:      {downward:.4f} N")
+    print(f"Net force:            {net:.4f} N")
+    print("-" * 48)
+
+    if net > 0.0001:
+        print("RESULT: The balloon has an upward force.")
+        print("It can rise in still air.")
+    elif net < -0.0001:
+        print("RESULT: The balloon has a downward force.")
+        print("It will tend to fall in still air.")
+    else:
+        print("RESULT: The forces are approximately balanced.")
+        print("The balloon is in equilibrium.")
+
+    print("\nPhysics explanation:")
+    print("Air pushes the balloon upward (buoyancy).")
+    print("Gravity pulls the balloon downward (weight).")
+    print("The difference between these forces is the net force.")
+    print("=" * 48)
+
+
+def get_positive_number(prompt, allow_zero=False):
+    """Read and validate a number entered by the user."""
+    while True:
+        try:
+            value = float(input(prompt))
+            if value < 0 or (value == 0 and not allow_zero):
+                print("Please enter a valid positive number.")
+            else:
+                return value
+        except ValueError:
+            print("Please enter numbers only, such as 0.02.")
+
+
+def balloon_gravity_calculator():
+    print("=" * 48)
+    print("          BALLOON GRAVITY SYSTEM")
+    print("=" * 48)
+    print("This program estimates helium balloon movement.")
+    print("Use cubic metres (m^3) for volume and kilograms (kg)")
+    print("for the mass of the empty balloon.")
+    print("\nExample values: volume = 0.02, balloon mass = 0.003")
+
+    while True:
+        print("\nMAIN MENU")
+        print("1. Calculate balloon movement")
+        print("2. Try an example")
+        print("3. Exit")
+
+        choice = input("Choose 1, 2, or 3: ").strip()
+
+        if choice == "1":
+            volume = get_positive_number(
+                "Enter balloon volume (m^3): "
+            )
+            balloon_mass = get_positive_number(
+                "Enter empty balloon mass (kg): ",
+                allow_zero=True
+            )
+            show_results(volume, balloon_mass)
+
+        elif choice == "2":
+            print("\nRunning the example...")
+            show_results(volume=0.02, balloon_mass=0.003)
+
+        elif choice == "3":
+            print("\nThank you for using Balloon Gravity System!")
+            break
+
+        else:
+            print("Invalid choice. Please select 1, 2, or 3.")
+
+
+if __name__ == "__main__":
+    balloon_gravity_calculator()
